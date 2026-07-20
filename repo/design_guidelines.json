@@ -1,0 +1,130 @@
+{
+  "project_name": "Streetwear Custom Studio",
+  "app_type": "hybrid_fullstack (React + FastAPI)",
+  "theme_archetype": "Brutalist Streetwear 2026",
+  "design_philosophy": "Neo-Brutalist structural rawness with Bento-grid modularity. Emphasizes exposed structures, high-contrast monochrome palettes, and aggressive typography. No soft dropshadows, no standard purple AI gradients. Every interaction feels tactile, mechanical, and intentional.",
+  "typography": {
+    "font_families": {
+      "headings": "'Anton', 'Bebas Neue', or 'Clash Display' (bold, aggressive, raw)",
+      "body": "'IBM Plex Mono' or 'Space Grotesk' (industrial, technical, readable)",
+      "ui_controls": "'IBM Plex Mono' (gives a technical blueprint vibe to the editor)"
+    },
+    "rules": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tighter uppercase leading-none",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight uppercase",
+      "body": "text-base leading-relaxed",
+      "labels": "text-xs tracking-[0.2em] uppercase",
+      "banned_fonts": ["Inter", "Roboto", "Open Sans", "Lato"],
+      "alignment": "Left-align dense controls. Center-align hero text only if it serves brutalist symmetry."
+    }
+  },
+  "colors": {
+    "theme_mode": "Dark theme dominant (Obsidian/Void Black) to make product mockups and neon UI accents pop. Light theme can be supported via toggle.",
+    "palette": {
+      "background_dark": "#050505",
+      "surface_dark": "#111111",
+      "text_primary": "#FFFFFF",
+      "text_secondary": "#A1A1AA",
+      "accent": "#CCFF00",
+      "accent_hover": "#A6CC00",
+      "border": "rgba(255,255,255,0.15)",
+      "danger": "#FF3B30",
+      "banned_colors": ["#7351B7", "Generic SaaS Blue", "#1B93A4"]
+    },
+    "contrast_rules": {
+      "text_on_accent": "Must use pure black (#000000) text on the #CCFF00 (Acid Green) accent for WCAG AA compliance.",
+      "surfaces": "No muddy transparent backgrounds over images. Use solid backgrounds or backdrop-blur-xl with high saturation."
+    }
+  },
+  "layouts": {
+    "global": {
+      "spacing": "Generous. Use p-6, p-8, p-12 for main sections. Inner padding required for bordered containers to prevent text collision.",
+      "grid": "Bento Grid approach. Explicit borders for structural elements. 'Show the bones' of the design."
+    },
+    "custom_studio": {
+      "mobile": "Vertical flow: Canvas fixed at top (max-h-[50vh]), Tool controls at bottom inside tabs or an accordion, full-width CTA buttons. Touch-friendly hit targets (min 44px).",
+      "tablet": "Hybrid layout: Collapsible left sidebar for tools, canvas dominating remaining space.",
+      "desktop": "Split pane: Massive central canvas (min-h-[80vh]). Right-side fixed panel for tools (Color, Image Upload, Resize controls, Size selector). Visible dividing lines (border-l)."
+    }
+  },
+  "components": {
+    "shapes_and_surfaces": {
+      "radius": "rounded-none (sharp edges only) or extremely subtle rounded-sm.",
+      "borders": "border border-white/20 on dark mode. Visible structure. Use border-collapse logic for adjacent panels.",
+      "shadows": "Hard shadows (e.g., shadow-[4px_4px_0_0_#CCFF00]) rather than soft diffuse shadows."
+    },
+    "buttons": {
+      "primary": "bg-[#CCFF00] text-black font-bold uppercase tracking-wider rounded-none hover:bg-[#A6CC00] transition-colors border border-transparent",
+      "secondary": "bg-transparent text-white border border-white/30 hover:bg-white hover:text-black transition-colors rounded-none",
+      "interactions": "Hover states must explicitly declare text colors. Active states can have a slight scale down or hard translate (translate-y-0.5)."
+    },
+    "inputs_and_forms": {
+      "style": "Flat, squared inputs. bg-black border border-white/20 text-white focus:border-[#CCFF00] focus:ring-1 focus:ring-[#CCFF00] transition-all.",
+      "selectors": "Size selectors should be bento-style square toggle grids, not standard dropdowns."
+    }
+  },
+  "motion": {
+    "rules": [
+      "No 'transition: all'. Explicitly transition transform, opacity, colors.",
+      "Use Framer Motion for structural page load reveals (e.g., canvas slides in, tools stagger in).",
+      "Respect 'prefers-reduced-motion'.",
+      "Micro-interactions on drag/drop events in the canvas (feedback indicators)."
+    ]
+  },
+  "fabric_js_integration": {
+    "canvas_guidelines": [
+      "Ensure Fabric.js canvas is fully responsive, resizing correctly on window resize events.",
+      "Provide visual boundaries (a bounding box) indicating the printable area on the garment.",
+      "Include UI buttons for 'Bring to Front', 'Send to Back', 'Delete Layer', and 'Clear All' alongside standard Fabric drag-and-resize.",
+      "Maintain aspect ratio when users resize uploaded artwork."
+    ]
+  },
+  "testing_accessibility": {
+    "data_testid": "MANDATORY for all interactive and key informational elements. Use kebab-case, role-based names (e.g., data-testid='upload-design-button', data-testid='size-selector-m').",
+    "aria": "Use aria-labels for icon-only buttons."
+  },
+  "media": {
+    "image_urls": {
+      "hero_models": {
+        "description": "Streetwear lifestyle models for home/landing page sections.",
+        "urls": [
+          "https://images.pexels.com/photos/11317811/pexels-photo-11317811.jpeg",
+          "https://images.pexels.com/photos/25745247/pexels-photo-25745247.jpeg"
+        ]
+      },
+      "garment_mockups": {
+        "description": "Blank apparel for the Fabric.js canvas background.",
+        "urls": [
+          "https://images.pexels.com/photos/8532616/pexels-photo-8532616.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        ]
+      }
+    },
+    "rules": [
+      "Max-h-[80vh] for images on mobile.",
+      "Use high-contrast overlays if text sits on images (e.g., bg-black/50).",
+      "Never use placeholder image URLs like placehold.it. Use the provided Pexels links."
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Build the application using React (.js/.jsx files, NOT TypeScript/.tsx).",
+    "Implement the Custom Studio as the core feature, using Fabric.js to overlay user-uploaded designs on the garment mockup.",
+    "Ensure complete responsiveness: Mobile uses a vertical stack with tabs for controls, Desktop uses a side-by-side bento layout.",
+    "Do not use generic Shadcn configurations; heavily customize primitives to match the Brutalist aesthetic (sharp edges, bold borders, monospace fonts).",
+    "Inject data-testid attributes extensively as per the testing rules.",
+    "For the UI icon set, use 'lucide-react' (default) or '@phosphor-icons/react' for a more aggressive geometric look.",
+    "Use 'sonner' for toast notifications (e.g., 'Item added to cart', 'Design uploaded')."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "You tend to converge toward generic, 'on distribution' outputs. In frontend design, this creates what users call the 'AI slop' aesthetic. Avoid this: make creative, distinctive frontends that surprise and delight.",
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "You MUST NOT apply universal transition (transition: all). Always add transitions for specific interactive elements like button, input excluding transforms.",
+    "You MUST NOT center align the app container, ie do not add '.App { text-align: center; }' in the css file. This disrupts the human natural reading flow of text.",
+    "NEVER use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯 etc for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary.",
+    "Main agent relies on these image URLs. Missing categories = main agent will use placeholder text which is FORBIDDEN."
+  ]
+}

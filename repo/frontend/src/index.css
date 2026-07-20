@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #050505;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+code {
+  font-family: 'IBM Plex Mono', ui-monospace, Menlo, Monaco, monospace;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 2%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 74 100% 50%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 74 100% 50%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 4 100% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 20%;
+    --input: 0 0% 12%;
+    --ring: 74 100% 50%;
+    --radius: 0rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Selection */
+::selection {
+  background: #CCFF00;
+  color: #000;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0B0B0C; }
+::-webkit-scrollbar-thumb { background: #1f1f22; border: 2px solid #0B0B0C; }
+::-webkit-scrollbar-thumb:hover { background: #CCFF00; }
+
+/* Utilities */
+.font-display { font-family: 'Anton', Impact, sans-serif; letter-spacing: -0.01em; }
+.font-heavy { font-family: 'Archivo Black', sans-serif; }
+.font-mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Hard shadow util */
+.shadow-brutal {
+  box-shadow: 6px 6px 0 0 #CCFF00;
+}
+.shadow-brutal-sm {
+  box-shadow: 3px 3px 0 0 #CCFF00;
+}
+
+/* Ticker marquee wrapper */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+/* Chequered background (for canvas frame) */
+.checker-bg {
+  background-image:
+    linear-gradient(45deg, #0e0e10 25%, transparent 25%),
+    linear-gradient(-45deg, #0e0e10 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #0e0e10 75%),
+    linear-gradient(-45deg, transparent 75%, #0e0e10 75%);
+  background-size: 22px 22px;
+  background-position: 0 0, 0 11px, 11px -11px, -11px 0;
+  background-color: #060607;
+}
+
+/* Fabric canvas resets */
+.canvas-container {
+  margin: 0 auto !important;
+  max-width: 100% !important;
+}
+
+/* Focus ring */
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid #CCFF00;
+  outline-offset: 2px;
+}
+
+/* Debug wrapper (kept from template) */
+@layer base {
+  [data-debug-wrapper="true"] {
+    display: contents !important;
+  }
+}
